@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+    <changeSet id="1-rel-suppliers-logistics" author="cascade">
+        <createTable tableName="suppliers_logistics">
+            <column name="suppliers_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="logistic_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="suppliers_logistics" columnNames="suppliers_id, logistic_id" constraintName="pk_suppliers_logistics"/>
+        <addForeignKeyConstraint baseTableName="suppliers_logistics" baseColumnNames="suppliers_id" referencedTableName="suppliers" referencedColumnNames="id" constraintName="fk_sl_supplier"/>
+        <addForeignKeyConstraint baseTableName="suppliers_logistics" baseColumnNames="logistic_id" referencedTableName="logistics" referencedColumnNames="id" constraintName="fk_sl_logistic"/>
+    </changeSet>
+</databaseChangeLog>

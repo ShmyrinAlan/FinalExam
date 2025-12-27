@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <include file="db/changelog/db.changelog-1.0-permissions.xml"/>
+    <include file="db/changelog/db.changelog-1.0-users.xml"/>
+    <include file="db/changelog/db.changelog-1.0-companies.xml"/>
+    <include file="db/changelog/db.changelog-1.0-logistics.xml"/>
+    <include file="db/changelog/db.changelog-1.0-suppliers.xml"/>
+    <include file="db/changelog/db.changelog-1.0-products.xml"/>
+    <include file="db/changelog/db.changelog-1.0-rel-users-permissions.xml"/>
+    <include file="db/changelog/db.changelog-1.0-rel-products-suppliers.xml"/>
+    <include file="db/changelog/db.changelog-1.0-rel-suppliers-companies.xml"/>
+    <include file="db/changelog/db.changelog-1.0-rel-suppliers-logistics.xml"/>
+
+    <include file="db/changelog/db.changelog-2.0-seed.xml"/>
+</databaseChangeLog>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+    <changeSet id="2-seed-core" author="cascade" >
+        <!-- Permissions (roles) -->
+        <insert tableName="permissions">
+            <column name="name" value="ROLE_ADMIN"/>
+        </insert>
+        <insert tableName="permissions">
+            <column name="name" value="ROLE_MANAGER"/>
+        </insert>
+        <insert tableName="permissions">
+            <column name="name" value="ROLE_HELPER"/>
+        </insert>
+        <insert tableName="permissions">
+            <column name="name" value="ROLE_USER"/>
+        </insert>
+
+        <insert tableName="companies">
+            <column name="name" value="Brew Co"/>
+            <column name="phone" value="+1-555-0100"/>
+            <column name="email" value="info@brewco.example"/>
+        </insert>
+        <insert tableName="suppliers">
+            <column name="name" value="Best Hops Supplier"/>
+            <column name="phone" value="+1-555-0200"/>
+            <column name="email" value="sales@hopssupplier.example"/>
+        </insert>
+        <insert tableName="logistics">
+            <column name="name" value="Fast Logistics"/>
+            <column name="phone" value="+1-555-0300"/>
+            <column name="email" value="contact@fastlogistics.example"/>
+        </insert>
+        <insert tableName="products">
+            <column name="name" value="Beer"/>
+            <column name="description" value="Golden lager beer"/>
+            <column name="company_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="products_suppliers">
+            <column name="product_id" valueNumeric="1"/>
+            <column name="supplier_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="suppliers_companies">
+            <column name="suppliers_id" valueNumeric="1"/>
+            <column name="company_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="suppliers_logistics">
+            <column name="suppliers_id" valueNumeric="1"/>
+            <column name="logistic_id" valueNumeric="1"/>
+        </insert>
+    </changeSet>
+
+    <!-- Seed admin user with password 'password' (BCrypt) and assign ROLE_ADMIN -->
+    <changeSet id="2-seed-admin" author="cascade" >
+        <insert tableName="users">
+            <column name="name" value="Admin"/>
+            <column name="email" value="admin@local"/>
+            <!-- bcrypt for 'password' from Spring docs -->
+            <column name="password" value="$2a$10$Wt6BxuDo4gJEzin3vRxmiuTGy6isi7Y2x4rjp6PXvReWmDMI1IUXq"/>
+        </insert>
+        <insert tableName="users_permissions">
+            <column name="user_id" valueComputed="(SELECT id FROM users WHERE email = 'admin@local')"/>
+            <column name="permission_id" valueComputed="(SELECT id FROM permissions WHERE name = 'ROLE_ADMIN')"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
